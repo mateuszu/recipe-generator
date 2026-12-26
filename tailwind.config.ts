@@ -5,7 +5,9 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx}", // Include all JS, TS, JSX, and TSX files
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: { poppins: ["Poppins", "sans-serif"] },
+    },
   },
   plugins: [],
 };

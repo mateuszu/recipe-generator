@@ -50,7 +50,9 @@ const SearchForm: React.FC<SearchFormProps> = ({
   }, [selectedIngredients]);
 
   useEffect(() => {
-    if (maxIngredients !== null) {
+    if (maxIngredients === null) {
+      localStorage.removeItem("maxIngredients");
+    } else {
       localStorage.setItem("maxIngredients", maxIngredients.toString());
     }
   }, [maxIngredients]);

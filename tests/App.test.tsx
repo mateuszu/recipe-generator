@@ -16,6 +16,7 @@ const renderWithClient = (ui: React.ReactElement) => {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  localStorage.clear();
 });
 
 describe("App Component", () => {
@@ -46,6 +47,23 @@ describe("App Component", () => {
     fireEvent.scroll(window, { target: { scrollY: 400 } });
     expect(
       screen.getByRole("button", { name: /Scroll to Top/i })
+    ).toBeInTheDocument();
+  });
+
+  it("forgets the limit of ingredients once it is removed", async () => {
+    (axios.get as jest.Mock).mockResolvedValue({
+      data: { meals: [{ idIngredient: "1", strIngredient: "Chicken" }] },
+    });
+    const { unmount } = renderWithClient(<App />);
+    const limit = await screen.findByDisplayValue("No limit on ingredients");
+    fireEvent.change(limit, { target: { value: "10" } });
+    fireEvent.change(limit, { target: { value: "" } });
+    unmount();
+
+    renderWithClient(<App />);
+
+    expect(
+      await screen.findByDisplayValue("No limit on ingredients")
     ).toBeInTheDocument();
   });
 });
