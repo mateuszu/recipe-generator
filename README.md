@@ -1,50 +1,31 @@
-# React + TypeScript + Vite
+# Recipe Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pick what you have in the kitchen and get recipes that use all of it. Set a limit on the number of ingredients to leave out the ones that need a long shopping list.
 
-Currently, two official plugins are available:
+![Recipes found for the chosen ingredients](docs/screenshot.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Recipes and photos come from [TheMealDB](https://www.themealdb.com).
 
-## Expanding the ESLint configuration
+## What it does
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- Finds recipes that contain every ingredient you choose.
+- Limits results to recipes with at most 1 to 20 ingredients.
+- Shows amounts and instructions in a window you can page through with the arrow keys.
+- Remembers your ingredients and the last results in the browser.
 
-- Configure the top-level `parserOptions` property like this:
+## Stack
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+React 18, TypeScript, Vite, TanStack Query, Tailwind CSS and Framer Motion. Tested with Jest and Testing Library.
+
+## Run it
+
+```sh
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
-
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Checks the types and builds the app |
+| `npm test` | Runs the tests |
+| `npm run lint` | Runs ESLint |

@@ -1,12 +1,10 @@
 {
-  "files": [],
-  "references": [{ "path": "./tsconfig.app.json" }],
-
   "compilerOptions": {
     "types": ["jest", "node"],
     "lib": ["dom", "esnext"],
     "esModuleInterop": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "noEmit": true
   },
 
   "include": ["src", "tests"]
